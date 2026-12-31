@@ -6,8 +6,8 @@
   <meta name="description" content="Explore race car setup changes through a top-down interactive vehicle dynamics simulation.">
   <meta name="theme-color" content="#11181f">
   <title>Corner Setup Lab</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="simulator.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script src="simulator.js?v=2" defer></script>
 </head>
 <body>
   <main>
@@ -22,20 +22,25 @@
     <section class="workspace" aria-label="Car setup simulation">
 <div id="corner-lab">
   
-  <div class="cl-head"><h2>Corner Setup Lab</h2><span class="text-small text-muted">Generic GT3-style model · v0.1</span></div>
+  <div class="cl-head"><h2>Corner Setup Lab</h2><span class="text-small text-muted">Generic GT3-style model · v0.2</span></div>
   <div class="cl-main">
     <div style="display:grid;align-content:start;gap:10px;min-width:0">
       <div class="cl-legend text-small"><span><i class="cl-swatch"></i>Current setup</span><span><i class="cl-swatch cl-baseline"></i>Baseline</span></div>
       <canvas id="cl-canvas" width="1000" height="650" role="img" aria-label="Top-down corner, current and baseline trajectories and car positions"></canvas>
       <div class="cl-line"><span id="cl-phase" class="cl-big">Corner entry</span><span id="cl-time" class="tabular-nums text-small">0.00 s</span></div>
       <input id="cl-scrub" class="form-range" type="range" min="0" max="9" value="5.1" step=".025" aria-label="Replay time">
-      <div class="cl-points"><button class="btn btn-ghost" data-jump="0">Start</button><button class="btn btn-ghost" data-jump="2.4">Entry</button><button class="btn btn-ghost" data-jump="4.3">Apex</button><button class="btn btn-ghost" data-jump="5.9">Exit</button></div>
-      <div class="cl-line"><button id="cl-play" class="btn btn-primary" type="button">Play replay</button><label class="form-check"><input class="form-check-input" id="cl-compare" type="checkbox" checked><span class="form-check-label">Show baseline</span></label></div>
+      <div class="cl-points"><button class="btn btn-ghost" data-jump="start">Start</button><button class="btn btn-ghost" data-jump="entry">Entry</button><button class="btn btn-ghost" data-jump="apex">Apex</button><button class="btn btn-ghost" data-jump="exit">Exit</button></div>
+      <div class="cl-line"><button id="cl-play" class="btn btn-primary" type="button">Play replay</button><label class="form-check"><input class="form-check-input" id="cl-compare" type="checkbox" checked><span class="form-check-label">Show baseline</span></label><label class="form-check"><input class="form-check-input" id="cl-zoom" type="checkbox"><span class="form-check-label">Follow car (zoom)</span></label></div>
       <hr>
       <div class="cl-values" aria-label="Current setup telemetry">
         <div class="cl-value"><div class="text-small text-muted">Speed</div><div class="cl-big" id="cl-speed"></div><div class="text-small text-muted" id="cl-speedd"></div></div>
         <div class="cl-value"><div class="text-small text-muted">Lateral G</div><div class="cl-big" id="cl-g"></div><div class="text-small text-muted" id="cl-gd"></div></div>
         <div class="cl-value"><div class="text-small text-muted">Line separation</div><div class="cl-big" id="cl-gap"></div><div class="text-small text-muted">At same time</div></div>
+      </div>
+      <div class="cl-values" aria-label="Cornering balance telemetry">
+        <div class="cl-value"><div class="text-small text-muted">Lateral line change</div><div class="cl-big" id="cl-offset"></div><div class="text-small text-muted" id="cl-offsetd"></div></div>
+        <div class="cl-value"><div class="text-small text-muted">Yaw rate</div><div class="cl-big" id="cl-yaw"></div><div class="text-small text-muted" id="cl-yawd"></div></div>
+        <div class="cl-value"><div class="text-small text-muted">Lateral load transfer</div><div class="cl-big" id="cl-transfer"></div><div class="text-small text-muted" id="cl-transferd"></div></div>
       </div>
       <div class="cl-line"><h3>Tyre grip usage</h3><span class="text-small text-muted">100% = model limit</span></div>
       <div class="cl-tiregrid" id="cl-tires"></div>
