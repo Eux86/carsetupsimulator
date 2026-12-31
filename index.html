@@ -6,7 +6,7 @@
   <meta name="description" content="Explore race car setup changes through interactive vehicle dynamics visualizations.">
   <meta name="theme-color" content="#10181e">
   <title>Corner Setup Lab</title>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=3.1">
   <script src="physics.js?v=3" defer></script>
   <script src="simulator.js?v=3" defer></script>
 </head>
@@ -21,6 +21,16 @@
     <section class="primary" aria-label="Vehicle simulation">
       <div class="panel track-panel">
         <div class="panel-header"><div><h2 id="cl-scenario-name">Medium corner</h2><span class="subtitle" id="cl-phase">Mid-corner</span></div><div class="phase-status" id="cl-track-status">On track</div></div>
+        <div class="track-balance">
+          <div class="panel-header balance-heading"><h2>Handling balance</h2><button class="info-button" id="cl-balance-info" aria-label="Explain handling balance" aria-expanded="false">i</button></div>
+        <div class="balance-status"><strong id="cl-balance-state">Neutral</strong><span id="cl-balance-value"></span></div>
+        <div class="balance-gauge" aria-label="Signed front versus rear slip difference">
+          <div class="gauge-labels"><span>Oversteer</span><span>Neutral</span><span>Understeer</span></div>
+          <div class="gauge-track"><div class="gauge-marker" id="cl-current-marker"></div><div class="baseline-marker" id="cl-base-marker"></div></div>
+          <div class="gauge-labels small"><span>−6°</span><span>0°</span><span>+6°</span></div>
+        </div>
+        <div id="cl-balance-detail" class="info-note" hidden>Signed, normal-load-weighted front slip angle minus rear slip angle, measured in the direction of the corner. Positive indicates a front-slip/understeer tendency; negative indicates a rear-slip/oversteer tendency. This is a handling proxy, not a standardized understeer gradient. Straight sections are omitted. Large sideslip or track departures invalidate a simple balance interpretation.</div>
+        </div>
         <div class="canvas-wrap">
           <canvas id="cl-canvas" width="1000" height="640" role="img" aria-label="Top-down track, current and baseline trajectories and car positions"></canvas>
           <div class="track-legend"><span><b class="dot green"></b>Grip available</span><span><b class="dot amber"></b>Near limit</span><span><b class="dot red"></b>Saturated</span></div>
@@ -38,15 +48,8 @@
         </div>
       </div>
       <section class="panel balance-panel" aria-label="Handling balance">
-        <div class="panel-header"><h2>Handling balance</h2><button class="info-button" id="cl-balance-info" aria-label="Explain handling balance" aria-expanded="false">i</button></div>
-        <div class="balance-status"><strong id="cl-balance-state">Neutral</strong><span id="cl-balance-value"></span></div>
-        <div class="balance-gauge" aria-label="Signed front versus rear slip difference">
-          <div class="gauge-labels"><span>Oversteer</span><span>Neutral</span><span>Understeer</span></div>
-          <div class="gauge-track"><div class="gauge-marker" id="cl-current-marker"></div><div class="baseline-marker" id="cl-base-marker"></div></div>
-          <div class="gauge-labels small"><span>−6°</span><span>0°</span><span>+6°</span></div>
-        </div>
+        <div class="panel-header"><h2>Balance over the corner</h2></div>
         <canvas id="cl-balance-chart" width="700" height="190" role="img" aria-label="Handling balance comparison over the corner; use replay slider to inspect each point"></canvas>
-        <div id="cl-balance-detail" class="info-note" hidden>Signed, normal-load-weighted front slip angle minus rear slip angle, measured in the direction of the corner. Positive indicates a front-slip/understeer tendency; negative indicates a rear-slip/oversteer tendency. This is a handling proxy, not a standardized understeer gradient. Straight sections are omitted. Large sideslip or track departures invalidate a simple balance interpretation.</div>
         <div class="handling-metrics">
           <div><span>Front slip</span><strong id="cl-front-slip">—</strong></div>
           <div><span>Rear slip</span><strong id="cl-rear-slip">—</strong></div>
