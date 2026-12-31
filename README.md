@@ -14,7 +14,7 @@ In the repository, open **Settings → Pages**, choose **Deploy from a branch**,
 
 - Scrub through the corner or play a slow-motion replay.
 - Select any of ten parameter groups: tyre pressure, camber, toe, springs, dampers, anti-roll bars, ride height, wing, differential, brake bias.
-- Compare trajectories, speed, lateral acceleration, tyre grip usage and slip angles.
+- Compare trajectories, speed, lateral acceleration, yaw rate, lateral deviation, front axle share of lateral load transfer, tyre grip usage and slip angles. Follow either setup using a zoomed car view. Entry, apex and exit are aligned to the baseline track position.
 - Save the current setup as a baseline or restore baseline and default settings.
 
 ## Model
